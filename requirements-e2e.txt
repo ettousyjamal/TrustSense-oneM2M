@@ -1,0 +1,7 @@
+# End-to-end oneM2M test (src/e2e_onem2m.py), CPU only
+acmecse==2026.5.3
+chronos-forecasting==3.0.0
+torch==2.15.0
+numpy
+pandas
+requests

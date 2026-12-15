@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "TrustSense-oneM2M: code, forecasts and results"
+type: software
+authors:
+  - family-names: "Et-Tousy"
+    given-names: "Jamal"
+    affiliation: "YaneCode Laboratory, Research & Development Division, YaneCode Digital, Safi, Morocco"
+repository-code: "https://github.com/user/repo"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "TrustSense-oneM2M: Uncertainty-Aware Time-Series Foundation Models for Reliable Zero-Shot IoT Data Recovery"
+  authors:
+    - family-names: "Et-Tousy"
+      given-names: "Jamal"
+  conference:
+    name: "AICII-27"
+  status: submitted

@@ -1,0 +1,116 @@
+% uruae.sty -- LaTeX reproduction of _PaperTemplate-URUAE.doc
+% (Universal Researchers, UAE / AICII). Values copied from the Word styles:
+%   page      Letter 8.5x11 in; margins L/R 936 tw (0.65 in), T/B 1009 tw (0.70 in)
+%   columns   2, gap 288 tw (0.20 in)
+%   Normal    Times New Roman 10 pt
+%   Text      justified, first-line indent 202 tw (10.1 pt), line 1.05
+%   Heading   (title) 20 pt centred
+%   Authors   11 pt centred, 16 pt after
+%   Abstract  9 pt bold justified, indent 10.1 pt ("Abstract" italic)
+%   IndexTerms 9 pt bold ("Keywords" italic)
+%   heading 1 10 pt small caps centred, 12 pt before, 4 pt after, I., II., ...
+%   heading 2 10 pt italic, indent 7.2 pt, 6 pt before, 3 pt after, A., B., ...
+%   heading 3 10 pt italic, indent 11.6 pt, 3 pt before/after, 1), 2), ...
+%   Figure Caption 8 pt justified ("Fig. 1.")
+%   Table Title    8 pt small caps centred ("TABLE I: ...")
+%   References     8 pt justified;  footnote text 8 pt, indent 10.1 pt
+%   no page numbers (footer 0)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{uruae}[2026/12/11 URUAE conference paper layout]
+
+\RequirePackage[letterpaper,left=0.65in,right=0.65in,top=0.70in,bottom=0.70in,
+  columnsep=0.20in,footskip=0pt]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{newtxtext,newtxmath}   % Times New Roman equivalent
+\RequirePackage{titlesec}
+\RequirePackage[font=footnotesize,labelsep=period,justification=justified,
+  singlelinecheck=false,skip=4pt]{caption}
+\RequirePackage{graphicx,amsmath,array,booktabs,indentfirst}
+\RequirePackage{cite}
+\RequirePackage[bottom]{footmisc}
+\RequirePackage[hidelinks]{hyperref}
+
+% Body text: 10 pt Times, line 1.05 single, first-line indent 202 tw
+\renewcommand{\normalsize}{\fontsize{10}{12.1}\selectfont}
+\normalsize
+\setlength{\parindent}{10.1pt}
+\setlength{\parskip}{0pt}
+\linespread{1}
+\pagestyle{empty}
+\thispagestyle{empty}
+
+% Headings
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\titleformat{\section}{\centering\normalfont\scshape}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{7.2pt}{6pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\itshape}{\thesubsubsection)}{0.5em}{}
+\titlespacing*{\subsubsection}{11.6pt}{3pt}{3pt}
+\setcounter{secnumdepth}{3}
+
+% Captions: "Fig. 1." 8 pt justified below; "TABLE I:" 8 pt small caps centred above
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\thetable}{\Roman{table}}
+\DeclareCaptionLabelFormat{uruaetab}{\MakeUppercase{#1}~#2}
+\DeclareCaptionFormat{uruaetab}{\centering\scshape #1#2#3}
+\captionsetup[table]{format=uruaetab,labelformat=uruaetab,labelsep=colon,
+  justification=centering,position=top}
+\captionsetup[figure]{position=bottom}
+
+% Footnotes 8 pt, first-line indent; first-page note without a number
+\renewcommand{\footnotesize}{\fontsize{8}{9}\selectfont}
+\makeatletter
+\renewcommand{\@makefntext}[1]{\parindent 10.1pt\noindent\hspace*{10.1pt}%
+  \@makefnmark\,#1}
+\makeatother
+\newcommand{\manuscriptnote}[1]{\begingroup
+  \renewcommand{\thefootnote}{}\footnotetext{\hspace*{-0.5em}#1}\endgroup}
+
+% Title block (one column, above the two columns)
+\makeatletter
+\newcommand{\uruaetitle}[2]{%
+  \twocolumn[{%
+    \begin{center}
+      {\fontsize{20}{24}\selectfont #1\par}
+      \vspace{12pt}
+      {\fontsize{11}{13}\selectfont #2\par}
+    \end{center}
+    \vspace{16pt}}]}
+\makeatother
+
+% Abstract and keywords: 9 pt bold justified, label italic
+\newenvironment{abstractuae}{\par\fontsize{9}{10.8}\selectfont\bfseries
+  \setlength{\parindent}{10.1pt}\indent\textit{Abstract}---}{\par\vspace{9pt}}
+\newenvironment{keywordsuae}{\par\fontsize{9}{10.8}\selectfont\bfseries
+  \setlength{\parindent}{10.1pt}\indent\textit{Keywords}---}{\par}
+
+% References heading: like heading 1, unnumbered; list 8 pt
+\makeatletter
+\renewenvironment{thebibliography}[1]{%
+  \section*{References}%
+  \fontsize{8}{9.5}\selectfont
+  \list{\@biblabel{\@arabic\c@enumiv}}{%
+    \settowidth\labelwidth{\@biblabel{#1}}%
+    \leftmargin\labelwidth \advance\leftmargin\labelsep
+    \itemsep 0pt \parsep 0pt
+    \usecounter{enumiv}\let\p@enumiv\@empty
+    \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.\@m}
+  {\def\@noitemerr{\@latex@warning{Empty `thebibliography' environment}}%
+  \endlist}
+\makeatother
+
+% \bstctlcite (from IEEEtran.cls): passes style options to IEEEtran.bst
+\makeatletter
+\def\bstctlcite{\@ifnextchar[{\@bstctlcite}{\@bstctlcite[@auxout]}}
+\def\@bstctlcite[#1]#2{\@bsphack
+  \@for\@citeb:=#2\do{%
+    \edef\@citeb{\expandafter\@firstofone\@citeb}%
+    \if@filesw\immediate\write\csname #1\endcsname{\string\citation{\@citeb}}\fi}%
+  \@esphack}
+\makeatother
+
+\endinput

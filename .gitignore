@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+kaggle/
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+melbourne.csv
+scom_*.zip
